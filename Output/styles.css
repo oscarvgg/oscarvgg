@@ -1,0 +1,76 @@
+:root {
+    --secondary-color: #0c0d0e;
+    --secondary-color-inverted: white;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: inherit;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    font-family: "Helvetica", sans-serif;
+    font-size: 1.5rem;
+    line-height: 1.7;
+    box-sizing: border-box;
+    color: var(--secondary-color);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 500;
+    padding: 1rem;
+}
+
+header nav ul {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header ul > li:last-child > a {
+    padding: .5rem 0 .5rem 1.2rem;
+}
+
+header a {
+    padding: .5rem 1.2rem;
+    height: 100%;
+    text-decoration: none;
+    color: var(--secondary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+header a.selected {
+    font-weight: 600;
+    background-color: var(--secondary-color);
+    color: var(--secondary-color-inverted);
+}
+
+header .site-name {
+    padding: 1rem 0;
+    font-weight: 800;
+    font-size: 1.75rem;
+}
+
+header .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: var(--secondary-color);
+}
+
+.main-content {
+    padding: 1rem;
+}
