@@ -4,7 +4,6 @@ title: Struct vs Class in Swift
 description: In this article Oscar takes a look on how to choose between struct and class in Swift.
 tags: Swift, Basics
 ---
-# Struct vs Class in Swift
 
 You are writing that amazing new app that is going to rock the App Store and suddenly you are hit by the question. Should this be a struct or a class? Every developer in the world has probably had to deal with this dilemma at least once in the their career.
 

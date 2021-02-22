@@ -1,6 +1,9 @@
 :root {
     --secondary-color: #0c0d0e;
     --secondary-color-inverted: white;
+    --mid-tone-color: #818188;
+
+    --corner-radius: .35rem;
 }
 
 *,
@@ -17,7 +20,6 @@ html {
 
 body {
     font-family: "Helvetica", sans-serif;
-    font-size: 1.5rem;
     line-height: 1.7;
     box-sizing: border-box;
     color: var(--secondary-color);
@@ -25,6 +27,7 @@ body {
 
 header {
     display: flex;
+    font-size: 1.2rem;
     justify-content: space-between;
     align-items: baseline;
     font-weight: 500;
@@ -57,6 +60,7 @@ header a.selected {
     font-weight: 600;
     background-color: var(--secondary-color);
     color: var(--secondary-color-inverted);
+    border-radius: var(--corner-radius);
 }
 
 header .site-name {
@@ -72,5 +76,72 @@ header .icon {
 }
 
 .main-content {
-    padding: 1rem;
+    padding: 3rem 1rem;
+    font-size: 1.6rem;
+}
+
+.article-metadata {
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: left;
+    align-items: baseline;
+    color: var(--mid-tone-color);
+    list-style: none;
+    margin-bottom: 3rem;
+}
+
+.article-metadata .tag {
+    font-size: 1rem;
+    background-color: var(--secondary-color);
+    font-weight: 600;
+    border-radius: var(--corner-radius);
+    padding: .2rem 1rem;
+}
+
+.article-metadata li {
+    margin: 0 .25rem;
+}
+
+.article-metadata li:last-child {
+    margin-right: 0;
+}
+
+.article-metadata li:first-child {
+    margin-left: 0;
+}
+
+.article-metadata .tag a {
+    text-decoration: none;
+    color: var(--secondary-color-inverted);
+}
+
+/* Article */
+
+h1 {
+    font-size: 3.9rem;
+    margin: 2rem 0 0 0;
+}
+
+h2 {
+    font-size: 3rem;
+    margin: 4rem 0 1rem 0;
+}
+
+h3 {
+    font-size: 2.1rem;
+    margin: 3rem 0 1rem 0;
+}
+
+p {
+    margin: .5rem 0 1rem 0;
+}
+
+article .content ul {
+    list-style: initial;
+    list-style-position: outside;
+    margin-left: 4rem;
+}
+
+article .content li {
+    margin: 0 0 1.5rem 0;
 }

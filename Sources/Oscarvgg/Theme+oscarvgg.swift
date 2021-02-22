@@ -71,12 +71,12 @@ private struct OscarvggHTMLFactory<Site: Website>: HTMLFactory {
                 .header(for: context, selectedSection: item.sectionID),
                 .mainContentWrapper(
                     .article(
-                        .tagList(for: item, on: context.site),
+                        .h1(.text(item.title)),
+                        .articleMetadataLine(for: item, on: context.site),
                         .div(
                             .class("content"),
                             .contentBody(item.body)
-                        ),
-                        .span("Tagged with: ")
+                        )
                     )
                 ),
                 .footer(for: context.site)
@@ -231,6 +231,21 @@ private extension Node where Context == HTML.BodyContext {
                 .text(tag.string)
             ))
         })
+    }
+    
+    static func articleMetadataLine<T: Website>(for item: Item<T>, on site: T) -> Node {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "MMM dd, yyyy"
+        
+        return .ul(.class("article-metadata"), .forEach(item.tags) { tag in
+            .li(.class("tag"), .a(
+                .href(site.path(for: tag)),
+                .text(tag.string)
+            ))
+        },
+        .li(
+            .text("Published on \(dateFormatter.string(from: item.date))"))
+        )
     }
 
     static func footer<T: Website>(for site: T) -> Node {
