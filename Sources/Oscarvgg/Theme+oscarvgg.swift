@@ -40,7 +40,7 @@ private struct OscarvggHTMLFactory<Site: Website>: HTMLFactory {
                         on: context.site
                     )
                 ),
-                .footer(for: context.site)
+                .footer(for: context)
             )
         )
     }
@@ -56,7 +56,7 @@ private struct OscarvggHTMLFactory<Site: Website>: HTMLFactory {
                     .h1(.text(section.title)),
                     .itemList(for: section.items, on: context.site)
                 ),
-                .footer(for: context.site)
+                .footer(for: context)
             )
         )
     }
@@ -79,7 +79,7 @@ private struct OscarvggHTMLFactory<Site: Website>: HTMLFactory {
                         )
                     )
                 ),
-                .footer(for: context.site)
+                .footer(for: context)
             )
         )
     }
@@ -92,7 +92,7 @@ private struct OscarvggHTMLFactory<Site: Website>: HTMLFactory {
             .body(
                 .header(for: context, selectedSection: nil),
                 .mainContentWrapper(.contentBody(page.body)),
-                .footer(for: context.site)
+                .footer(for: context)
             )
         )
     }
@@ -119,7 +119,7 @@ private struct OscarvggHTMLFactory<Site: Website>: HTMLFactory {
                         }
                     )
                 ),
-                .footer(for: context.site)
+                .footer(for: context)
             )
         )
     }
@@ -150,7 +150,7 @@ private struct OscarvggHTMLFactory<Site: Website>: HTMLFactory {
                         on: context.site
                     )
                 ),
-                .footer(for: context.site)
+                .footer(for: context)
             )
         )
     }
@@ -201,7 +201,7 @@ private extension Node where Context == HTML.BodyContext {
         let sectionIDs = T.SectionID.allCases
 
         return .header(
-                .a(.class("site-name"), .href("/"), .text(context.site.name)),
+            .a(.class("site-name"), .href("/"), .h3(.text(context.site.name))),
                 .if(sectionIDs.count > 1,
                     mainNavigation(sectionIDs, selectedSection, context)
                 )
@@ -248,19 +248,78 @@ private extension Node where Context == HTML.BodyContext {
         )
     }
 
-    static func footer<T: Website>(for site: T) -> Node {
+    static func footer<T: Website>(for context: PublishingContext<T>) -> Node {
         return .footer(
-            .p(
-                .text("Generated using "),
-                .a(
-                    .text("Publish"),
-                    .href("https://github.com/johnsundell/publish")
-                )
+            .bottomLists(for: context),
+            .div(.class("copyright"),
+                 .p(
+                    .text("Copyright &#169; Oscar Gonzalez 2021. All rights reserved")
+                 ),
+                 .p(
+                    .text("Generated using "),
+                    .a(
+                        .text("Publish"),
+                        .href("https://github.com/johnsundell/publish")
+                    )
+                 )
+            )
+        )
+    }
+    
+    static func bottomLists<T: Website>(for context: PublishingContext<T>) -> Node {
+        let allTags = context
+            .allTags
+            .sorted { (tag1, tag2) -> Bool in
+                return tag1.string < tag2.string
+            }
+        
+        return .div(
+            .class("bottom-lists"),
+            .div(.class("site-name"),
+                 .h2(.text("OscarVGG")),
+                 .p(.text(context.site.description))
             ),
-            .p(.a(
-                .text("RSS feed"),
-                .href("/feed.rss")
-            ))
+            .div(.class("links"),
+                .div(.class("link-list"),
+                     .h3(.text("Tags")),
+                     .ul(.forEach(allTags) { tag in
+                        .li(.a(
+                            .href(context.site.path(for: tag)),
+                            .text(tag.string)
+                        ))
+                    })
+                ),
+                .div(.class("link-list"),
+                     .h3(.text("Follow")),
+                     .ul(
+                        .li(.a(
+                            .href("https://twitter.com/oscarvgg"),
+                            .text("Twitter")
+                        )),
+                        .li(.a(
+                            .href("https://www.linkedin.com/in/oscarvgg"),
+                            .text("LinkedIn")
+                        )),
+                        .li(.a(
+                            .href("/feed.rss"),
+                            .text("RSS")
+                        ))
+                    )
+                ),
+                .div(.class("link-list"),
+                     .h3(.text("Info")),
+                     .ul(
+                        .li(.a(
+                            .href("/about"),
+                            .text("About")
+                        )),
+                        .li(.a(
+                            .href("mailto:contact@oscarvgg.com"),
+                            .text("Email")
+                        ))
+                    )
+                )
+            )
         )
     }
 }
