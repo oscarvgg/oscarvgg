@@ -1,9 +1,10 @@
-// swift-tools-version:5.2
+// swift-tools-version:5.9
 
 import PackageDescription
 
 let package = Package(
     name: "Oscarvgg",
+    platforms: [.macOS(.v12)],
     products: [
         .executable(
             name: "Oscarvgg",
@@ -11,12 +12,14 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(name: "Publish", url: "https://github.com/johnsundell/publish.git", from: "0.7.0")
+        .package(url: "https://github.com/johnsundell/publish.git", from: "0.9.0")
     ],
     targets: [
-        .target(
+        .executableTarget(
             name: "Oscarvgg",
-            dependencies: ["Publish"]
+            dependencies: [
+                .product(name: "Publish", package: "publish")
+            ]
         )
     ]
 )

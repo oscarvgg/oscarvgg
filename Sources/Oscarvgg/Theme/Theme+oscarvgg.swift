@@ -24,28 +24,24 @@ private struct OscarvggHTMLFactory<Site: Website>: HTMLFactory {
             .lang(context.site.language),
             .head(for: index, on: context.site),
             .body(
-                .header(for: context, selectedSection: nil),
-                .mainContentWrapper(
-                    .h1(.text(index.title)),
-                    .p(
-                        .class("description"),
-                        .text(context.site.description)
+                .div(.class("flex flex-col"),
+                    .component(NavigationBar(context: context)),
+                    .mainContentWrapper(
+                        .itemList(
+                            for: context.allItems(
+                                sortedBy: \.date,
+                                order: .descending
+                            ),
+                            on: context.site
+                        )
                     ),
-                    .h2("Latest content"),
-                    .itemList(
-                        for: context.allItems(
-                            sortedBy: \.date,
-                            order: .descending
-                        ),
-                        on: context.site
-                    )
-                ),
-                .footer(for: context)
+                    .component(FooterSection())
+                )
             )
         )
     }
 
-    func makeSectionHTML(for section: Section<Site>,
+    func makeSectionHTML(for section: Publish.Section<Site>,
                          context: PublishingContext<Site>) throws -> HTML {
         HTML(
             .lang(context.site.language),
@@ -67,19 +63,18 @@ private struct OscarvggHTMLFactory<Site: Website>: HTMLFactory {
             .lang(context.site.language),
             .head(for: item, on: context.site),
             .body(
-                .class("item-page"),
-                .header(for: context, selectedSection: item.sectionID),
-                .mainContentWrapper(
-                    .article(
+                .div(.class("flex flex-col"),
+                     .component(NavigationBar(context: context)),
+                     .article(
                         .h1(.text(item.title)),
                         .articleMetadataLine(for: item, on: context.site),
                         .div(
                             .class("content"),
                             .contentBody(item.body)
                         )
-                    )
-                ),
-                .footer(for: context)
+                     ),
+                     .component(FooterSection())
+                )
             )
         )
     }
@@ -158,7 +153,7 @@ private struct OscarvggHTMLFactory<Site: Website>: HTMLFactory {
 
 private extension Node where Context == HTML.BodyContext {
     static func mainContentWrapper(_ nodes: Node...) -> Node {
-        .div(.class("main-content"), .group(nodes))
+        .div(.class("container mx-auto px-4 py-10"), .group(nodes))
     }
 
     static func mainNavigation<T: Website>(
@@ -210,16 +205,25 @@ private extension Node where Context == HTML.BodyContext {
 
     static func itemList<T: Website>(for items: [Item<T>], on site: T) -> Node {
         return .ul(
-            .class("item-list"),
+            .class("list-none space-y-6"),
             .forEach(items) { item in
-                .li(.article(
-                    .h1(.a(
-                        .href(item.path),
-                        .text(item.title)
-                    )),
-                    .tagList(for: item, on: site),
-                    .p(.text(item.description))
-                ))
+                .li(
+                    .article(
+                        .class("card bg-base-100 card-md border border-base-300 shadow-sm hover:shadow-md transition-shadow"),
+                        .div(
+                            .class("card-body gap-3"),
+                            .h2(
+                                .class("card-title"),
+                                .a(
+                                    .href(item.path),
+                                    .text(item.title)
+                                )
+                            ),
+                            .articleMetadataLine(for: item, on: site),
+//                            .p(.text(item.description))
+                        )
+                    )
+                )
             }
         )
     }
@@ -237,14 +241,19 @@ private extension Node where Context == HTML.BodyContext {
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = "MMM dd, yyyy"
         
-        return .ul(.class("article-metadata"), .forEach(item.tags) { tag in
-            .li(.class("tag"), .a(
-                .href(site.path(for: tag)),
-                .text(tag.string)
-            ))
-        },
-        .li(
-            .text("Published on \(dateFormatter.string(from: item.date))"))
+        return .div(
+            .class("flex flex-wrap items-center gap-2 text-sm text-base-content/70"),
+//            .forEach(item.tags) { tag in
+//                .a(
+//                    .class("badge badge-outline"),
+//                    .href(site.path(for: tag)),
+//                    .text(tag.string)
+//                )
+//            },
+            .span(
+                .class("opacity-70"),
+                .text("Published on \(dateFormatter.string(from: item.date))")
+            )
         )
     }
 
