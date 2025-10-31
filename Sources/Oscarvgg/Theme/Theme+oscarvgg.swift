@@ -24,7 +24,7 @@ private struct OscarvggHTMLFactory<Site: Website>: HTMLFactory {
             .lang(context.site.language),
             .head(for: index, on: context.site),
             .body(
-                .div(.class("flex flex-col"),
+                .div(.class("flex flex-col max-w-3xl mx-auto"),
                     .component(NavigationBar(context: context)),
                     .mainContentWrapper(
                         .itemList(
@@ -47,12 +47,14 @@ private struct OscarvggHTMLFactory<Site: Website>: HTMLFactory {
             .lang(context.site.language),
             .head(for: section, on: context.site),
             .body(
-                .header(for: context, selectedSection: section.id),
-                .mainContentWrapper(
-                    .h1(.text(section.title)),
-                    .itemList(for: section.items, on: context.site)
-                ),
-                .footer(for: context)
+                .div(.class("flex flex-col max-w-3xl mx-auto"),
+                    .component(NavigationBar(context: context)),
+                    .mainContentWrapper(
+                        .h1(.text(section.title)),
+                        .itemList(for: section.items, on: context.site)
+                    ),
+                    .component(FooterSection())
+                )
             )
         )
     }
@@ -63,15 +65,17 @@ private struct OscarvggHTMLFactory<Site: Website>: HTMLFactory {
             .lang(context.site.language),
             .head(for: item, on: context.site),
             .body(
-                .div(.class("flex flex-col"),
+                .div(.class("flex flex-col max-w-3xl mx-auto"),
                      .component(NavigationBar(context: context)),
-                     .article(
-                        .h1(.text(item.title)),
-                        .articleMetadataLine(for: item, on: context.site),
-                        .div(
-                            .class("content"),
-                            .contentBody(item.body)
-                        )
+                     .mainContentWrapper(
+                        .article(
+                            .articleMetadataLine(for: item, on: context.site),
+                            .div(
+                                .class("prose prose-invert prose-lg max-w-none prose-a:text-primary prose-code:before:content-none prose-code:after:content-none"),
+                                .h1(.text(item.title)),
+                                .contentBody(item.body)
+                            )
+                        ),
                      ),
                      .component(FooterSection())
                 )
